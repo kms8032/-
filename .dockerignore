@@ -1,0 +1,11 @@
+._*
+.DS_Store
+node_modules
+dist
+.git
+.gitignore
+
+__pycache__
+*.pyc
+.env
+venv
