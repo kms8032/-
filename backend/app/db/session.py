@@ -3,7 +3,9 @@ from typing import Generator
 
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, declarative_base, Session
+from sqlalchemy.orm import sessionmaker, Session
+
+from app.db.base import Base
 
 
 # 로컬/개발 환경에서는 .env파일에서 환경변수를 불러오고,
@@ -25,7 +27,6 @@ engine = create_engine(
 # 데이터베이스 세션 생성을 위한 팩토리
 # 그 엔진을 바타응로 실제 작업용 세션을 만드는 공장
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine, class_=Session)
-Base = declarative_base()
 
 def get_db() -> Generator[Session, None, None]:
     """데이터베이스 세션을 생성하고 반환하고, 사용이 끝나면 자동으로 닫는 FastAPI 의존성 함수"""
@@ -34,5 +35,4 @@ def get_db() -> Generator[Session, None, None]:
         yield db
     finally:
         db.close()
-
 
