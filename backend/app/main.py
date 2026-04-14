@@ -3,6 +3,7 @@ from sqlalchemy import text
 
 from app.db.session import engine
 from app.api.endpoints.projects import router as projects_router
+from app.api.endpoints.tasks import router as tasks_router
 
 app = FastAPI()
 
@@ -24,3 +25,4 @@ def db_test():
 
 # API 라우터
 app.include_router(projects_router, prefix="/api")
+app.include_router(tasks_router, prefix="/api")
